@@ -45,3 +45,30 @@ footer { margin-top: 50px; color: #6f78a3; font-size: 13px; text-align: center; 
 .modal h2 { margin: 14px 0 10px; }
 .modal p { margin-bottom: 10px; color: #cfd6f5; }
 .close { position: absolute; top: 14px; right: 16px; background: none; border: none; color: #fff; font-size: 26px; cursor: pointer; }
+
+/* Phase 2 polish */
+:focus-visible { outline: 2px solid #ff5c8a; outline-offset: 2px; }
+.empty { display: grid; justify-items: center; gap: 16px; }
+.empty-radar { width: 54px; height: 54px; border-radius: 50%; border: 2px solid rgba(124,92,255,.5); background: radial-gradient(circle, #ff5c8a 0 5px, transparent 6px), radial-gradient(circle, transparent 0 16px, rgba(124,92,255,.35) 17px 18px, transparent 19px); animation: pulse 2s infinite; }
+.how { margin-top: 56px; background: linear-gradient(160deg, #141b36, #10162c); border: 1px solid rgba(255,255,255,.09); border-radius: 20px; padding: 30px; }
+.how h2 { font-size: 24px; margin-bottom: 20px; }
+.how ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+.how li { color: #cfd6f5; line-height: 1.6; display: flex; gap: 12px; }
+.how li span { flex: none; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#7c5cff,#ff5c8a); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.updated { margin-top: 22px; color: #8b94bd; font-size: 13px; }
+@media (max-width: 640px) {
+  .page { padding: 0 14px 48px; }
+  .hero { padding-top: 24px; }
+  .grid { grid-template-columns: 1fr; }
+  .toolbar-row { flex-direction: column; align-items: stretch; }
+  .seg { overflow-x: auto; }
+  .seg button { flex: 1; white-space: nowrap; }
+  .card-actions .btn, .card-actions select { flex: 1; text-align: center; }
+  .modal { padding: 24px 20px; max-height: 88vh; overflow-y: auto; }
+  .cats { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .chip { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-dot, .empty-radar { animation: none; }
+  .card { transition: none; }
+}

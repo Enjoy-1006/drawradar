@@ -1,0 +1,149 @@
+1
+00:00:00,000 --> 00:00:07,742
+Every day, I hunt for free giveaways: a
+phone, coffee vouchers, a cash prize pool.
+
+2
+00:00:07,742 --> 00:00:12,903
+Entry takes thirty seconds. The hard part
+is not entering.
+
+3
+00:00:12,903 --> 00:00:16,000
+It is finding them in time.
+
+4
+00:00:16,000 --> 00:00:21,500
+Giveaways are scattered across platforms
+like Weibo and buried in feeds.
+
+5
+00:00:21,500 --> 00:00:28,000
+Many draw within hours. Worse, some links
+will not open in the app:
+
+6
+00:00:28,000 --> 00:00:33,500
+a sina.cn mirror link can be impossible to
+find in Weibo,
+
+7
+00:00:33,500 --> 00:00:38,000
+so the prize expires before you reach the
+post.
+
+8
+00:00:38,000 --> 00:00:43,116
+This is DrawRadar, one calm screen for
+that daily hunt.
+
+9
+00:00:43,116 --> 00:00:50,279
+Every card shows the prize and its value,
+the organizer, winner and entry counts,
+
+10
+00:00:50,279 --> 00:00:53,860
+and a live countdown to the draw.
+
+11
+00:00:53,860 --> 00:01:00,000
+Draws within forty-eight hours are
+highlighted, so urgency is impossible to
+miss.
+
+12
+00:01:00,000 --> 00:01:07,500
+I start with Digital and Food and Drink,
+my favourites, across ten categories in
+total.
+
+13
+00:01:07,500 --> 00:01:13,000
+I can sort by draw time, prize value, or
+best odds,
+
+14
+00:01:13,000 --> 00:01:20,000
+and search by title, organizer, or prize
+when I only remember, that earbuds one.
+
+15
+00:01:20,000 --> 00:01:24,000
+Opening a card shows exactly how to enter.
+
+16
+00:01:24,000 --> 00:01:30,000
+One tap jumps to the original post, where
+the official rules live.
+
+17
+00:01:30,000 --> 00:01:36,500
+If an in-app browser blocks the jump, one
+tap copies the link instead.
+
+18
+00:01:36,500 --> 00:01:42,000
+Real giveaways keep their source link;
+demo entries are labeled SAMPLE.
+
+19
+00:01:42,000 --> 00:01:50,421
+Then I enter myself, and mark my status:
+to confirm, entered, won, or did not win.
+
+20
+00:01:50,421 --> 00:01:57,263
+DrawRadar never auto-enters for me. It
+collects and organizes; I confirm every
+entry.
+
+21
+00:01:57,263 --> 00:02:02,000
+That keeps my account safe and respects
+platform rules.
+
+22
+00:02:02,000 --> 00:02:07,294
+The interface switches between English and
+Chinese with one tap,
+
+23
+00:02:07,294 --> 00:02:12,588
+because giveaway culture is local, but the
+habit is universal.
+
+24
+00:02:12,588 --> 00:02:20,000
+In two minutes, my whole daily hunt is
+done, and nothing urgent slips past.
+
+25
+00:02:20,000 --> 00:02:23,500
+DrawRadar is built with React and Vite,
+
+26
+00:02:23,500 --> 00:02:30,500
+and deployed on AWS Amplify Hosting in
+Sydney, with its database and
+authentication backend.
+
+27
+00:02:30,500 --> 00:02:34,000
+Pushing to the main branch redeploys
+automatically.
+
+28
+00:02:34,000 --> 00:02:40,000
+The data follows the Amplify Gen 2
+Giveaway and UserEntry model design.
+
+29
+00:02:40,000 --> 00:02:46,750
+Try it at drawradar.amplify.app. The code
+is on GitHub.
+
+30
+00:02:46,750 --> 00:02:52,000
+DrawRadar: never miss a free giveaway
+again.
