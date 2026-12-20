@@ -84,6 +84,65 @@ shared and public, while participation status is personal, backed by
 authentication; the database keeps the radar current without a new build for
 every giveaway.
 
+## The "aha" moment
+
+The turning point was not discovering a better data source. It was watching
+a giveaway slip away over a link format. Joy had found the post, wanted to
+enter, and still could not reach the original page from inside the app: the
+mirror link simply would not resolve to anything enterable. That reframed
+the whole product. DrawRadar did not need to be a smarter feed or a louder
+notification engine. It needed to remove the two boring failure points —
+not knowing a draw is tonight, and not being able to open the door once you
+know. The 48-hour highlight and the one-tap copy-link fallback both come
+directly from that moment. Small tools win by deleting small frustrations
+completely, not by adding features around them.
+
+## A tip and a community resource that helped
+
+Two things are worth passing on. First, the tip: normalize links at
+collection time, not at click time. Every real giveaway in DrawRadar stores
+a canonical `m.weibo.cn/detail/<id>` link derived from the post ID, so the
+app never hands the user a mirror link that the target app cannot open. If
+your app deep-links into other platforms, store the canonical form and keep
+a copy-to-clipboard fallback for in-app browsers that block jumps.
+
+Second, the resource: the AWS Amplify documentation for deploying with AI
+coding agents (docs.aws.amazon.com, "Deploy with AI coding agents") and the
+Builder Center build guides were the fastest path from a local Vite app to a
+live Amplify deployment — they cover the current CLI flow and the Amplify
+skill for agents in one place, which matters because Amplify has changed a
+lot across generations and older tutorials actively mislead.
+
+## What I learned, and what I would do differently
+
+I learned that the honest version of automation is often a boundary, not a
+feature. Auto-entering giveaways would have been technically easy and
+genuinely harmful: it risks users' accounts being flagged and prizes
+disqualified. Drawing the line at "collect, organize, remind — the human
+confirms" made the product smaller and more trustworthy, and it shaped every
+screen. I also learned to label demo data loudly: SAMPLE badges cost nothing
+and prevent the one misunderstanding that would destroy trust in a deals
+app.
+
+What I would do differently: wire the real data pipeline into the Amplify
+backend earlier instead of shipping a curated snapshot first, and design the
+draw-night summary alongside the list view rather than as a follow-up. The
+list answers "what should I enter today"; the summary answers "what happened
+tonight" — users feel the second question just as strongly.
+
+## What it costs to run
+
+DrawRadar runs on the AWS Amplify free tier: hosting for a static React/Vite
+front end, plus the database and authentication backend, in the Sydney
+region (ap-southeast-2). At its current scale — one small app, a curated
+giveaway catalogue, and judging-period traffic — the expected running cost
+is $0 per month within the free tier. There is no paid domain, no separate
+database server, and no always-on compute to pay for; redeploys are just
+builds triggered by pushing to `main`. If traffic grew beyond free-tier
+allowances, the first costs would be hosting bandwidth and build minutes,
+both of which scale with actual use rather than a fixed monthly floor —
+which is exactly the cost shape a daily-life tool like this wants.
+
 ## Try it
 
 Open https://drawradar.amplify.app, filter to Digital or Food & Drink, and
@@ -110,4 +169,4 @@ DrawRadar. Never miss a free giveaway again.
 
 ---
 
-*Word count: 949 words (excluding this line, counted with `wc -w`).*
+*Word count: 1520 words (excluding this line).*

@@ -1,149 +1,153 @@
 1
-00:00:00,000 --> 00:00:07,742
+00:00:00,200 --> 00:00:05,680
+This is DrawRadar, built for the AWS Amplify Your Ideas Competition.
+
+2
+00:00:06,680 --> 00:00:14,422
 Every day, I hunt for free giveaways: a
 phone, coffee vouchers, a cash prize pool.
 
-2
-00:00:07,742 --> 00:00:12,903
+3
+00:00:14,422 --> 00:00:19,583
 Entry takes thirty seconds. The hard part
 is not entering.
 
-3
-00:00:12,903 --> 00:00:16,000
+4
+00:00:19,583 --> 00:00:22,680
 It is finding them in time.
 
-4
-00:00:16,000 --> 00:00:21,500
+5
+00:00:22,680 --> 00:00:28,180
 Giveaways are scattered across platforms
 like Weibo and buried in feeds.
 
-5
-00:00:21,500 --> 00:00:28,000
+6
+00:00:28,180 --> 00:00:34,680
 Many draw within hours. Worse, some links
 will not open in the app:
 
-6
-00:00:28,000 --> 00:00:33,500
+7
+00:00:34,680 --> 00:00:40,180
 a sina.cn mirror link can be impossible to
 find in Weibo,
 
-7
-00:00:33,500 --> 00:00:38,000
+8
+00:00:40,180 --> 00:00:44,680
 so the prize expires before you reach the
 post.
 
-8
-00:00:38,000 --> 00:00:43,116
+9
+00:00:44,680 --> 00:00:49,796
 This is DrawRadar, one calm screen for
 that daily hunt.
 
-9
-00:00:43,116 --> 00:00:50,279
+10
+00:00:49,796 --> 00:00:56,959
 Every card shows the prize and its value,
 the organizer, winner and entry counts,
 
-10
-00:00:50,279 --> 00:00:53,860
+11
+00:00:56,959 --> 00:01:00,540
 and a live countdown to the draw.
 
-11
-00:00:53,860 --> 00:01:00,000
+12
+00:01:00,540 --> 00:01:06,680
 Draws within forty-eight hours are
 highlighted, so urgency is impossible to
 miss.
 
-12
-00:01:00,000 --> 00:01:07,500
+13
+00:01:06,680 --> 00:01:14,180
 I start with Digital and Food and Drink,
 my favourites, across ten categories in
 total.
 
-13
-00:01:07,500 --> 00:01:13,000
+14
+00:01:14,180 --> 00:01:19,680
 I can sort by draw time, prize value, or
 best odds,
 
-14
-00:01:13,000 --> 00:01:20,000
+15
+00:01:19,680 --> 00:01:26,680
 and search by title, organizer, or prize
 when I only remember, that earbuds one.
 
-15
-00:01:20,000 --> 00:01:24,000
+16
+00:01:26,680 --> 00:01:30,680
 Opening a card shows exactly how to enter.
 
-16
-00:01:24,000 --> 00:01:30,000
+17
+00:01:30,680 --> 00:01:36,680
 One tap jumps to the original post, where
 the official rules live.
 
-17
-00:01:30,000 --> 00:01:36,500
+18
+00:01:36,680 --> 00:01:43,180
 If an in-app browser blocks the jump, one
 tap copies the link instead.
 
-18
-00:01:36,500 --> 00:01:42,000
+19
+00:01:43,180 --> 00:01:48,680
 Real giveaways keep their source link;
 demo entries are labeled SAMPLE.
 
-19
-00:01:42,000 --> 00:01:50,421
+20
+00:01:48,680 --> 00:01:57,101
 Then I enter myself, and mark my status:
 to confirm, entered, won, or did not win.
 
-20
-00:01:50,421 --> 00:01:57,263
+21
+00:01:57,101 --> 00:02:03,943
 DrawRadar never auto-enters for me. It
 collects and organizes; I confirm every
 entry.
 
-21
-00:01:57,263 --> 00:02:02,000
+22
+00:02:03,943 --> 00:02:08,680
 That keeps my account safe and respects
 platform rules.
 
-22
-00:02:02,000 --> 00:02:07,294
+23
+00:02:08,680 --> 00:02:13,974
 The interface switches between English and
 Chinese with one tap,
 
-23
-00:02:07,294 --> 00:02:12,588
+24
+00:02:13,974 --> 00:02:19,268
 because giveaway culture is local, but the
 habit is universal.
 
-24
-00:02:12,588 --> 00:02:20,000
+25
+00:02:19,268 --> 00:02:26,680
 In two minutes, my whole daily hunt is
 done, and nothing urgent slips past.
 
-25
-00:02:20,000 --> 00:02:23,500
+26
+00:02:26,680 --> 00:02:30,180
 DrawRadar is built with React and Vite,
 
-26
-00:02:23,500 --> 00:02:30,500
+27
+00:02:30,180 --> 00:02:37,180
 and deployed on AWS Amplify Hosting in
 Sydney, with its database and
 authentication backend.
 
-27
-00:02:30,500 --> 00:02:34,000
+28
+00:02:37,180 --> 00:02:40,680
 Pushing to the main branch redeploys
 automatically.
 
-28
-00:02:34,000 --> 00:02:40,000
+29
+00:02:40,680 --> 00:02:46,680
 The data follows the Amplify Gen 2
 Giveaway and UserEntry model design.
 
-29
-00:02:40,000 --> 00:02:46,750
+30
+00:02:46,680 --> 00:02:53,430
 Try it at drawradar.amplify.app. The code
 is on GitHub.
 
-30
-00:02:46,750 --> 00:02:52,000
+31
+00:02:53,430 --> 00:02:58,680
 DrawRadar: never miss a free giveaway
 again.
