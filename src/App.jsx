@@ -84,16 +84,20 @@ export default function App() {
       (view === 'all' || (status[g.id] || 'pending') !== 'pending') &&
       (`${g.title} ${g.titleZh || ''} ${g.organizer} ${g.prize} ${g.prizeZh || ''}`.toLowerCase().includes(query.toLowerCase())));
     const drawTime = (g) => (g.drawAt ? new Date(g.drawAt).getTime() : Infinity);
+    const ended = (g) => g.drawAt && drawTime(g) <= now;
     const oddsOf = (g) => (g.entries ? g.winners / g.entries : -1);
     const by = {
       draw: (a, b) => drawTime(a) - drawTime(b),
       value: (a, b) => valueNum(b.prizeValue) - valueNum(a.prizeValue),
       odds: (a, b) => oddsOf(b) - oddsOf(a),
     }[sort];
-    return [...items].sort(by);
+    // Drawn campaigns sink to the bottom in every sort, so the first
+    // screen always shows giveaways that can still be entered.
+    return [...items].sort((a, b) => (ended(a) - ended(b)) || by(a, b));
   }, [cat, query, sort, view, status, source]);
 
   const enteredCount = Object.values(status).filter((s) => s === 'entered' || s === 'won').length;
+  const liveCount = REAL_GIVEAWAYS.filter((g) => !g.drawAt || new Date(g.drawAt) > now).length;
   const soonCount = REAL_GIVEAWAYS.filter((g) => g.drawAt && new Date(g.drawAt) - now < 48 * 3600e3 && new Date(g.drawAt) > now).length;
 
   const copy = async (g) => {
@@ -109,7 +113,7 @@ export default function App() {
         </div>
         <h1>{t.tagline}</h1>
         <p>{t.sub}</p>
-        <div className="stats">{t.stats(REAL_GIVEAWAYS.length, enteredCount, soonCount)}</div>
+        <div className="stats">{t.stats(liveCount, enteredCount, soonCount)}</div>
         <input className="search" type="search" aria-label="search" placeholder={t.search} value={query} onChange={(e) => setQuery(e.target.value)} />
       </header>
 
@@ -150,8 +154,9 @@ export default function App() {
         {list.map((g) => {
           const st = status[g.id] || 'pending';
           const urgent = g.drawAt && new Date(g.drawAt) - now < 48 * 3600e3 && new Date(g.drawAt) > now;
+          const isEnded = g.drawAt && new Date(g.drawAt) <= now;
           return (
-            <article key={g.id} className={`card st-${st}`} onClick={() => setDetail(g)}>
+            <article key={g.id} className={`card st-${st}${isEnded ? ' ended' : ''}`} onClick={() => setDetail(g)}>
               <div className="card-head">
                 <span className="cat-tag">{CATEGORIES.find((c) => c.id === g.category)?.[lang]}</span>
                 {g.sample && <span className="sample-tag">{t.sample}</span>}

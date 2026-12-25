@@ -27,6 +27,8 @@ select { background: #171e38; color: #eef1ff; border: 1px solid rgba(255,255,255
 .card.st-entered { border-color: rgba(143,227,192,.55); }
 .card.st-won { border-color: #ffd166; }
 .card.st-dismissed, .card.st-lost { opacity: .55; }
+.card.ended { opacity: .5; }
+.card.ended .count { color: #ff8fab; }
 .card-head { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
 .cat-tag { background: rgba(124,92,255,.22); color: #c9bcff; font-size: 12px; padding: 3px 10px; border-radius: 999px; }
 .sample-tag { background: rgba(255,209,102,.18); color: #ffd166; font-size: 11px; padding: 3px 8px; border-radius: 999px; letter-spacing: 1px; }
